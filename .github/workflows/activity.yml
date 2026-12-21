@@ -1,0 +1,31 @@
+name: Refresh public activity
+
+on:
+  schedule:
+    - cron: '37 17 * * *'  # 01:37 in Changsha
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: public-activity
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'pengjh0111/pengjh0111' && (github.event_name == 'schedule' || github.ref_name == github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Render public aggregates without credentials
+        run: python3 scripts/activity.py
+      - name: Update the two chart files
+        run: |
+          git add -- assets/activity.svg assets/activity-compact.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh public activity charts'
+          git push
