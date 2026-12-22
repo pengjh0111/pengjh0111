@@ -30,7 +30,7 @@ I study how **compilers** and **machine learning systems (MLSys)** can make bett
 
 <p>
   <picture>
-    <source media="(max-width: 640px)" srcset="./assets/activity-compact.svg">
-    <img src="./assets/activity.svg" width="100%" alt="Twelve weeks of public activity, including commits by weekday, active repositories, pull requests opened and merged, active days and the longest streak.">
+    <source media="(max-width: 640px)" srcset="./assets/activity-compact-25b5e96b2ca0.svg">
+    <img src="./assets/activity-25b5e96b2ca0.svg" width="100%" alt="Twelve weeks of public activity. Weekly trends for commits, active repositories, PRs opened and merged, active days and longest streak, with a daily heatmap and commits by weekday.">
   </picture>
 </p>

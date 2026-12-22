@@ -1,10 +1,11 @@
 """Refresh the profile from aggregate public activity. Requires only Python 3.10+."""
 
 import json
+import re
 import time
 from collections import Counter
 from datetime import datetime, timedelta, timezone
-from itertools import groupby
+from hashlib import sha256
 from pathlib import Path
 from typing import NamedTuple
 from urllib.error import HTTPError
@@ -17,12 +18,20 @@ WEEKS = 12
 OUT = Path(__file__).resolve().parents[1] / "assets"
 
 
-class Activity(NamedTuple):
-    weeks: list[tuple[int, int, int]]
-    weekdays: list[int]
+class Metrics(NamedTuple):
+    commits: int
+    opened_prs: int
+    active_days: int
     active_repos: int
     merged_prs: int
     longest_streak: int
+
+
+class Activity(NamedTuple):
+    totals: Metrics
+    weeks: list[Metrics]
+    weekdays: list[int]
+    daily: list[int]
 
 
 class IncompleteSearch(RuntimeError):
@@ -98,10 +107,10 @@ def fetch_window(kind, start, stop):
             if is_commit:
                 if item["repository"]["private"]:
                     raise RuntimeError("Unexpected non-public search result.")
-                repos.add(item["repository"]["url"].casefold())
+                repo = item["repository"]["url"]
                 key, raw = item["sha"], item["commit"]["author"]["date"]
             else:
-                repos.add(item["repository_url"].casefold())
+                repo = item["repository_url"]
                 key = item["id"]
                 raw = (item["pull_request"]["merged_at"] if kind == "merged"
                        else item["created_at"])
@@ -109,6 +118,7 @@ def fetch_window(kind, start, stop):
             if not start <= day < stop:
                 raise RuntimeError("Date outside the requested range.")
             dates[key] = day
+            repos.add((repo.casefold(), day))
     if len(received) != total:
         raise IncompleteSearch("Incomplete pagination.")
     return dates, repos
@@ -123,37 +133,51 @@ def aggregate(stop):
     # PRs can be merged in this interval even if opened before it.
     merged, _ = fetch("merged", start, stop)
     days = [start + timedelta(days=i) for i in range(7 * WEEKS)]
-    active = [bool(commits[d] or pulls[d]) for d in days]
-    streak = max((sum(run) for present, run in groupby(active) if present), default=0)
-    series = []
-    for n in range(WEEKS):
-        week = days[n * 7:(n + 1) * 7]
-        series.append((sum(commits[d] for d in week), sum(pulls[d] for d in week),
-                       sum(active[n * 7:(n + 1) * 7])))
+    daily = [commits[d] + pulls[d] for d in days]
+    merges = Counter(merged.values())
+    repos = {d: set() for d in days}
+    for name, day in commit_repos | pull_repos:
+        repos[day].add(name)
+    # A streak may have started before this weekly bin, but never before the window.
+    streaks = {}
+    run = 0
+    for d, count in zip(days, daily):
+        run = run + 1 if count else 0
+        streaks[d] = run
+
+    def metrics(period):
+        return Metrics(sum(commits[d] for d in period), sum(pulls[d] for d in period),
+                       sum(streaks[d] > 0 for d in period),
+                       len(set().union(*(repos[d] for d in period))),
+                       sum(merges[d] for d in period), max(streaks[d] for d in period))
+
+    series = [metrics(days[i:i+7]) for i in range(0, len(days), 7)]
     weekdays = [sum(commits[d] for d in days if d.weekday() == i) for i in range(7)]
-    return Activity(series, weekdays, len(commit_repos | pull_repos), len(merged), streak)
+    return Activity(metrics(days), series, weekdays, daily)
 
 
 def chart(stop, activity, compact):
-    series, weekdays, repos, merged, streak = activity
-    width, height = (480, 456) if compact else (960, 413)
+    totals, series, weekdays, daily = activity
+    repos, merged, streak = totals[3:]
+    width, height = (480, 851) if compact else (960, 476)
     first = stop - timedelta(weeks=WEEKS)
     last = stop - timedelta(days=1)
     span = f"{first:%b %d} – {last:%b %d, %Y}"
     if first.year != last.year:
         span = f"{first:%b %d, %Y} – {last:%b %d, %Y}"
-    totals = list(map(sum, zip(*series)))
-    assert totals[0] == sum(weekdays)
+    assert totals.commits == sum(weekdays)
+    assert totals.commits + totals.opened_prs == sum(daily)
+    assert totals.active_days == sum(v > 0 for v in daily)
     a = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">Public activity · {span}</title>
-  <desc id="desc">{totals[0]} commits, {totals[1]} pull requests opened, {totals[2]} active days. {repos} active repositories, {merged} pull requests merged, longest streak of {streak} days. Weekly counts run from oldest to newest. Commits by weekday from Monday through Sunday: {", ".join(map(str, weekdays))}.</desc>
+  <desc id="desc">{totals[0]} commits, {totals[1]} pull requests opened, {totals[2]} active days. {repos} active repositories, {merged} pull requests merged, longest streak of {streak} days. Weekly trends run from oldest to newest. The calendar counts commits and PRs opened per day. Commits by weekday from Monday through Sunday: {", ".join(map(str, weekdays))}.</desc>
   <style>
     svg {{ --ink:#183945; --soft:#526a76; --rule:#d2dfe1; --jade:#087d72; --blue:#3d659e; --red:#b34e35; --surface:#f8fbfb }}
     @media (prefers-color-scheme:dark) {{
       svg {{ --ink:#eef4f5; --soft:#a6bbc5; --rule:#304752; --jade:#67d8be; --blue:#96bdf9; --red:#ff9d7e; --surface:#101d25 }}
     }}
     text {{font-family:Arial,Helvetica,sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums}}
-    .muted {{fill:var(--soft)}} .accent {{fill:currentColor}}
+    .muted {{fill:var(--soft)}}
     .jade {{color:var(--jade)}} .blue {{color:var(--blue)}} .red {{color:var(--red)}}
     .hair {{stroke:var(--rule);stroke-width:1}}
     .value {{font-family:Georgia,"Times New Roman",serif;font-weight:bold;letter-spacing:-1px}}
@@ -183,65 +207,105 @@ def chart(stop, activity, compact):
     label(width-pad, 30, span, 16 if compact else 17, 400, "muted", "end")
     rule(pad, 46, width-pad, 46)
 
-    # Three separate local scales. Limit each path segment to the range of its two samples.
+    # Pair related metrics on wide screens. On phones each pair shares a column.
+    labels = ("Commits", "PRs opened", "Active days", "Active repos", "PRs merged", "Longest streak")
     icons = (
         '<circle cx="10" cy="10" r="5"/><path d="M0 10h5m10 0h5"/>',
         '<circle cx="4" cy="4" r="2.4"/><circle cx="4" cy="16" r="2.4"/><circle cx="16" cy="16" r="2.4"/><path d="M4 6.4v7.2M16 13.6V8q0-4-4-4h-2m2.8-2.8L10 4l2.8 2.8"/>',
         '<path d="M0 11h4l3-8 5 14 3-9 2 3h3"/>',
+        '<path d="M3 16V4a2 2 0 0 1 2-2h12v16H5a2 2 0 0 1 0-4h12M7 6v4"/>',
+        '<circle cx="4" cy="3.5" r="2.5"/><circle cx="4" cy="16.5" r="2.5"/><circle cx="16" cy="11" r="2.5"/><path d="M4 6v8M4 6q2 5 9 5"/>',
+        '<path d="M10 19C3 19 1 12 5 6c0 3 2 4 2 4C7 6 11 5 10 1c4 2 8 7 7 12a7 7 0 0 1-7 6Z"/><path d="M10 19q-5-2 0-8 5 6 0 8Z"/>',
     )
-    box = width // 3
-    secondary = (("Active repos", f"{repos:,}"), ("PRs merged", f"{merged:,}"),
-                 ("Longest streak", f"{streak}d"))
-    for i, (name, color) in enumerate(zip(("Commits", "PRs opened", "Active days"), ("jade", "blue", "red"))):
-        x = i * box + pad
-        if i:
-            rule(i*box, 64, i*box, 234 if compact else 196)
+    for i in range(6):
+        column = i % 3 if compact else 2*(i % 3) + i//3
+        mid = 80 + 160*column
+        top = 67 + (154 if compact and i >= 3 else 0)
+        color = ("jade", "blue", "red")[i % 3]
+        if column and (compact or column % 2 == 0):
+            rule(mid-80, top, mid-80, top+125)
         a.append(f'  <g class="{color}">')
-        a.append(f'    <g transform="translate({x} 65)" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none">{icons[i]}</g>')
-        label(x+26, 81, name, 16 if compact else 18, 600)
-        label(x-1, 125 if compact else 143, f"{totals[i]:,}", 41 if compact else 49, 700, "value")
+        offset = (47, 60, 60, 62, 60, 69)[i]
+        a.append(f'    <g transform="translate({mid-offset} {top})" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none">{icons[i]}</g>')
+        label(mid-offset+26, top+16, labels[i], 16, 600)
+        count = f"{totals[i]:,}" + ("d" if i == 5 else "")
+        label(mid, top+70, count, min(48, 218//len(count)), 700, "value", "middle")
         vals = [week[i] for week in series]
         peak = max(1, max(vals))
-        start = x+3 if compact else x+max(89, 29*len(f"{totals[i]:,}")+16)
-        end = x+box-2*pad-4
-        step = (end-start)/(len(vals)-1)
-        floor = 170 if compact else 143
-        points = [(start+j*step, floor-v*(30 if compact else 51)/peak) for j, v in enumerate(vals)]
-        d = f"M{start} {points[0][1]:.2f}"
-        for (x0, y0), (x1, y1) in zip(points, points[1:]):
-            mid = (x0+x1)/2
-            d += f"C{mid:.1f} {y0:.2f} {mid:.1f} {y1:.2f} {x1:.1f} {y1:.2f}"
-        a.append(f'    <path d="{d}V{floor+6}H{start}Z" fill="url(#{color}-wash)"/>')
-        a.append(f'    <path d="{d}" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"/>')
-        for px, py in points[:-1]:
-            a.append(f'    <circle cx="{px:.1f}" cy="{py:.2f}" r="1.6" fill="currentColor"/>')
-        for radius, opacity in ((6, .17), (3.2, 1)):
-            a.append(f'    <circle cx="{end}" cy="{points[-1][1]:.2f}" r="{radius}" fill="currentColor" opacity="{opacity}"/>')
-        title, count = secondary[i]
-        divider = 186 if compact else 161
-        rule(x, divider, end+4, divider)
-        if compact:
-            label(x, divider+20, title, 15, 400, "muted")
-            label(x, divider+47, count, 24, 600, "accent")
+        floor = top+124
+        start, end = mid-60, mid+60
+        if i >= 3:
+            for j, v in enumerate(vals):
+                h = round(37*v/peak, 1) if v else 3
+                a.append(f'    <rect x="{start+10*j+1}" y="{floor-h}" width="8" height="{h}" rx="1.5" fill="currentColor" opacity="{.85 if v else .22}"/>')
         else:
-            label(x, divider+28, title, 17, 400, "muted")
-            label(end+4, divider+28, count, 22, 600, "accent", "end")
+            # The control points stay between adjacent samples, even at isolated peaks.
+            step = (end-start)/(len(vals)-1)
+            points = [(start+j*step, floor-v*37/peak) for j, v in enumerate(vals)]
+            d = f"M{start} {points[0][1]:.2f}"
+            for (x0, y0), (x1, y1) in zip(points, points[1:]):
+                x = (x0+x1)/2
+                d += f"C{x:.1f} {y0:.2f} {x:.1f} {y1:.2f} {x1:.1f} {y1:.2f}"
+            a.append(f'    <path d="{d}V{floor+6}H{start}Z" fill="url(#{color}-wash)"/>')
+            a.append(f'    <path d="{d}" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"/>')
+            for px, py in points[:-1]:
+                a.append(f'    <circle cx="{px:.1f}" cy="{py:.2f}" r="1.6" fill="currentColor"/>')
+            for radius, opacity in ((6, .17), (3.2, 1)):
+                a.append(f'    <circle cx="{end}" cy="{points[-1][1]:.2f}" r="{radius}" fill="currentColor" opacity="{opacity}"/>')
         a.append("  </g>")
 
-    top = 256 if compact else 214
+    # Keep calendar weeks aligned to Mondays. The two partial weeks get blank margins.
+    top = 366 if compact else 212
     rule(pad, top, width-pad, top)
-    label(pad, top+33, "Commits by weekday", 18, 600)
-    floor = height-40
+    right = 480-pad
+    label(pad, top+35, "Daily activity", 20, 600)
+    label(right-140, top+34, "Less", 15, 400, "muted", "end")
+    label(right, top+34, "More", 15, 400, "muted", "end")
+
+    def cell(x, y, level, w, h):
+        opacity = (.58, .34, .55, .76, 1)[level]
+        fill = "var(--jade)" if level else "var(--rule)"
+        a.append(f'  <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{fill}" opacity="{opacity}"/>')
+
+    for level in range(5):
+        cell(right-132+18*level, top+22, level, 14, 14)
+    days = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+    origin = pad+46
+    columns = (first.weekday()+len(daily)+6)//7
+    pitch = (right-origin+5)/columns
+    for row in range(0, 7, 2):
+        label(pad, top+92+24*row, days[row], 15, 400, "muted")
+    # Center labels over the visible days, including months sharing a boundary week.
+    months = {}
+    for n, value in enumerate(daily):
+        col, row = divmod(n+first.weekday(), 7)
+        x = round(origin+col*pitch)
+        day = first+timedelta(days=n)
+        months.setdefault(day.strftime("%b"), []).append(x)
+        level = sum(value >= limit for limit in (1, 3, 10, 30))
+        cell(x, top+77+24*row, level, round(pitch)-5, 19)
+    for name, xs in months.items():
+        center = round((xs[0]+xs[-1]+pitch-5)/2)
+        label(center, top+65, name, 15, 400, "muted", "middle")
+
+    if compact:
+        top += 262
+        rule(pad, top, width-pad, top)
+    else:
+        rule(480, top+22, 480, height-20)
+    left = pad if compact else 480+pad
+    label(left, top+35, "Commits by weekday", 20, 600)
+    floor = height-41
     peak = max(1, max(weekdays))
-    span_h = floor-top-69
-    step = (width-2*pad)/7
+    span_h = floor-top-80
+    step = (width-pad-left)/7
     for n in (1, 2, 3):
         y = round(floor-n*span_h/3, 1)
-        rule(pad, y, width-pad, y, "3 5")
-    for i, (name, value) in enumerate(zip(("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"), weekdays)):
-        x = round(pad + step*(i+.5))
+        rule(left, y, width-pad, y, "3 5")
+    for i, (name, value) in enumerate(zip(days, weekdays)):
+        x = round(left + step*(i+.5))
         h = round(value*span_h/peak, 2)
-        size = round(step*(.54 if compact else .46))
+        size = round(step*.54)
         y = floor-h
         if value:
             r = min(6, h/2)
@@ -249,21 +313,46 @@ def chart(stop, activity, compact):
             color = "jade" if i < 5 else "blue"
             a.append(f'  <path d="{d}" fill="url(#{color}-bar)"/>')
             a.append(f'  <path d="{d}" fill="url(#hatch)"/>')
-        label(x, y-9, value, 16 if compact else 17, 600, "", "middle")
+        label(x, y-9, value, 16, 600, "", "middle")
         label(x, floor+25, name, 16, 400, "muted", "middle")
-    rule(pad, floor, width-pad, floor)
+    rule(left, floor, width-pad, floor)
     a.append("</svg>")
     return "\n".join(a) + "\n"
+
+
+def publish(stop, activity):
+    # Relative GitHub raw URLs can lose their query string on redirect.
+    # Change both filenames together so a cached chart can't mask new data.
+    readme = OUT.parent / "README.md"
+    original = readme.read_text(encoding="utf-8")
+    charts = {suffix: chart(stop, activity, bool(suffix)) for suffix in ("", "-compact")}
+    version = sha256("".join(charts.values()).encode()).hexdigest()[:12]
+    updated = original
+    old_files = []
+    new_files = {}
+    for suffix, svg in charts.items():
+        stem = f"activity{suffix}"
+        refs = re.findall(rf'(?<=\./assets/){stem}(?:-[0-9a-f]{{12}})?\.svg(?=")', original)
+        if len(refs) != 1:
+            raise ValueError(f"Expected one {stem} image reference in README.md.")
+        name = f"{stem}-{version}.svg"
+        updated = updated.replace(f'./assets/{refs[0]}"', f'./assets/{name}"')
+        new_files[OUT / name] = svg
+        old_files.append(OUT / refs[0])
+
+    for path, svg in new_files.items():
+        path.write_text(svg, encoding="utf-8")
+    if updated != original:
+        readme.write_text(updated, encoding="utf-8")
+    for path in old_files:
+        if path not in new_files:
+            path.unlink(missing_ok=True)
 
 
 def main():
     # Exclude the current local day so all twelve bins span seven full days.
     stop = datetime.now(TZ).date()
-    activity = aggregate(stop)
-    charts = {name: chart(stop, activity, small)
-              for small, name in [(False, "activity.svg"), (True, "activity-compact.svg")]}
-    for name, svg in charts.items():
-        (OUT / name).write_text(svg, encoding="utf-8")
+    publish(stop, aggregate(stop))
 
 
 if __name__ == "__main__":
