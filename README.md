@@ -13,11 +13,11 @@ Changsha, China · [pengjh0111@hnu.edu.cn](mailto:pengjh0111@hnu.edu.cn)
 
 ## Research interests
 
-I study how **compilers** and **machine learning systems (MLSys)** can make better use of AI accelerators.
+My research lies at the intersection of **compilers** and **machine learning systems (MLSys)**, with a particular focus on optimizing the execution of deep learning workloads on modern accelerators.
 
-- **Polyhedral compilation** for mapping tensor computations to GPUs and NPUs.
-- **GPU megakernels** and runtime scheduling for large language model inference.
-- **Spiking neural networks (SNNs)** and parallelism across time steps.
+- **Tensor Compilation** — Polyhedral optimization, automatic scheduling, and high-performance code generation for heterogeneous accelerators.
+- **LLM Inference Systems** — Megakernel compilation and fine-grained scheduling for efficient large language model inference.
+- **Temporal Neural Networks** — Compiler optimizations and parallelization techniques for neural networks with temporal dependencies.
 
 <p>
   <a href="https://mlir.llvm.org/"><img alt="LLVM / MLIR" height="26" src="./assets/llvm.svg"></a>
