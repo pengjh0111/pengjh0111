@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="476" viewBox="0 0 960 476" role="img" aria-labelledby="title desc">
-  <title id="title">Public activity · Sep 29 – Dec 21, 2026</title>
-  <desc id="desc">243 commits, 4 pull requests opened, 15 active days. 8 active repositories, 1 pull requests merged, longest streak of 4 days. Weekly trends run from oldest to newest. The calendar counts commits and PRs opened per day. Commits by weekday from Monday through Sunday: 113, 15, 18, 8, 0, 80, 9.</desc>
+  <title id="title">Public activity · Sep 30 – Dec 22, 2026</title>
+  <desc id="desc">263 commits, 2 pull requests opened, 15 active days. 8 active repositories, 1 pull requests merged, longest streak of 4 days. Weekly trends run from oldest to newest. The calendar counts commits and PRs opened per day. Commits by weekday from Monday through Sunday: 113, 35, 18, 8, 0, 80, 9.</desc>
   <style>
     svg { --ink:#183945; --soft:#526a76; --rule:#d2dfe1; --jade:#087d72; --blue:#3d659e; --red:#b34e35; --surface:#f8fbfb }
     @media (prefers-color-scheme:dark) {
@@ -44,44 +44,44 @@
   <rect x=".5" y=".5" width="959" height="475" rx="14" fill="var(--surface)" class="hair"/>
   <g transform="translate(24 15)" fill="none" stroke="var(--soft)" stroke-width="1.65" stroke-linecap="round"><rect y="2" width="17" height="15" rx="3"/><path d="M4 0v4M13 0v4M0 7h17M5 11h2"/></g>
   <text x="51" y="30" class="" text-anchor="start" font-size="17" font-weight="600">Last 12 weeks</text>
-  <text x="936" y="30" class="muted" text-anchor="end" font-size="17" font-weight="400">Sep 29 – Dec 21, 2026</text>
+  <text x="936" y="30" class="muted" text-anchor="end" font-size="17" font-weight="400">Sep 30 – Dec 22, 2026</text>
   <path class="hair" stroke-dasharray="none" d="M24 46L936 46"/>
   <g class="jade">
     <g transform="translate(33 67)" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10" cy="10" r="5"/><path d="M0 10h5m10 0h5"/></g>
   <text x="59" y="83" class="" text-anchor="start" font-size="16" font-weight="600">Commits</text>
-  <text x="80" y="137" class="value" text-anchor="middle" font-size="48" font-weight="700">243</text>
-    <path d="M20 191.00C25.5 191.00 25.5 191.00 30.9 191.00C36.4 191.00 36.4 191.00 41.8 191.00C47.3 191.00 47.3 191.00 52.7 191.00C58.2 191.00 58.2 191.00 63.6 191.00C69.1 191.00 69.1 190.51 74.5 190.51C80.0 190.51 80.0 190.75 85.5 190.75C90.9 190.75 90.9 191.00 96.4 191.00C101.8 191.00 101.8 190.75 107.3 190.75C112.7 190.75 112.7 191.00 118.2 191.00C123.6 191.00 123.6 154.00 129.1 154.00C134.5 154.00 134.5 169.05 140.0 169.05V197H20Z" fill="url(#jade-wash)"/>
-    <path d="M20 191.00C25.5 191.00 25.5 191.00 30.9 191.00C36.4 191.00 36.4 191.00 41.8 191.00C47.3 191.00 47.3 191.00 52.7 191.00C58.2 191.00 58.2 191.00 63.6 191.00C69.1 191.00 69.1 190.51 74.5 190.51C80.0 190.51 80.0 190.75 85.5 190.75C90.9 190.75 90.9 191.00 96.4 191.00C101.8 191.00 101.8 190.75 107.3 190.75C112.7 190.75 112.7 191.00 118.2 191.00C123.6 191.00 123.6 154.00 129.1 154.00C134.5 154.00 134.5 169.05 140.0 169.05" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"/>
+  <text x="80" y="137" class="value" text-anchor="middle" font-size="48" font-weight="700">263</text>
+    <path d="M20 191.00C25.5 191.00 25.5 191.00 30.9 191.00C36.4 191.00 36.4 191.00 41.8 191.00C47.3 191.00 47.3 191.00 52.7 191.00C58.2 191.00 58.2 191.00 63.6 191.00C69.1 191.00 69.1 190.55 74.5 190.55C80.0 190.55 80.0 190.78 85.5 190.78C90.9 190.78 90.9 191.00 96.4 191.00C101.8 191.00 101.8 190.78 107.3 190.78C112.7 190.78 112.7 191.00 118.2 191.00C123.6 191.00 123.6 154.00 129.1 154.00C134.5 154.00 134.5 169.92 140.0 169.92V197H20Z" fill="url(#jade-wash)"/>
+    <path d="M20 191.00C25.5 191.00 25.5 191.00 30.9 191.00C36.4 191.00 36.4 191.00 41.8 191.00C47.3 191.00 47.3 191.00 52.7 191.00C58.2 191.00 58.2 191.00 63.6 191.00C69.1 191.00 69.1 190.55 74.5 190.55C80.0 190.55 80.0 190.78 85.5 190.78C90.9 190.78 90.9 191.00 96.4 191.00C101.8 191.00 101.8 190.78 107.3 190.78C112.7 190.78 112.7 191.00 118.2 191.00C123.6 191.00 123.6 154.00 129.1 154.00C134.5 154.00 134.5 169.92 140.0 169.92" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"/>
     <circle cx="20.0" cy="191.00" r="1.6" fill="currentColor"/>
     <circle cx="30.9" cy="191.00" r="1.6" fill="currentColor"/>
     <circle cx="41.8" cy="191.00" r="1.6" fill="currentColor"/>
     <circle cx="52.7" cy="191.00" r="1.6" fill="currentColor"/>
     <circle cx="63.6" cy="191.00" r="1.6" fill="currentColor"/>
-    <circle cx="74.5" cy="190.51" r="1.6" fill="currentColor"/>
-    <circle cx="85.5" cy="190.75" r="1.6" fill="currentColor"/>
+    <circle cx="74.5" cy="190.55" r="1.6" fill="currentColor"/>
+    <circle cx="85.5" cy="190.78" r="1.6" fill="currentColor"/>
     <circle cx="96.4" cy="191.00" r="1.6" fill="currentColor"/>
-    <circle cx="107.3" cy="190.75" r="1.6" fill="currentColor"/>
+    <circle cx="107.3" cy="190.78" r="1.6" fill="currentColor"/>
     <circle cx="118.2" cy="191.00" r="1.6" fill="currentColor"/>
     <circle cx="129.1" cy="154.00" r="1.6" fill="currentColor"/>
-    <circle cx="140" cy="169.05" r="6" fill="currentColor" opacity="0.17"/>
-    <circle cx="140" cy="169.05" r="3.2" fill="currentColor" opacity="1"/>
+    <circle cx="140" cy="169.92" r="6" fill="currentColor" opacity="0.17"/>
+    <circle cx="140" cy="169.92" r="3.2" fill="currentColor" opacity="1"/>
   </g>
   <path class="hair" stroke-dasharray="none" d="M320 67L320 192"/>
   <g class="blue">
     <g transform="translate(340 67)" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="4" cy="4" r="2.4"/><circle cx="4" cy="16" r="2.4"/><circle cx="16" cy="16" r="2.4"/><path d="M4 6.4v7.2M16 13.6V8q0-4-4-4h-2m2.8-2.8L10 4l2.8 2.8"/></g>
   <text x="366" y="83" class="" text-anchor="start" font-size="16" font-weight="600">PRs opened</text>
-  <text x="400" y="137" class="value" text-anchor="middle" font-size="48" font-weight="700">4</text>
-    <path d="M340 154.00C345.5 154.00 345.5 191.00 350.9 191.00C356.4 191.00 356.4 191.00 361.8 191.00C367.3 191.00 367.3 191.00 372.7 191.00C378.2 191.00 378.2 191.00 383.6 191.00C389.1 191.00 389.1 172.50 394.5 172.50C400.0 172.50 400.0 191.00 405.5 191.00C410.9 191.00 410.9 191.00 416.4 191.00C421.8 191.00 421.8 172.50 427.3 172.50C432.7 172.50 432.7 191.00 438.2 191.00C443.6 191.00 443.6 191.00 449.1 191.00C454.5 191.00 454.5 191.00 460.0 191.00V197H340Z" fill="url(#blue-wash)"/>
-    <path d="M340 154.00C345.5 154.00 345.5 191.00 350.9 191.00C356.4 191.00 356.4 191.00 361.8 191.00C367.3 191.00 367.3 191.00 372.7 191.00C378.2 191.00 378.2 191.00 383.6 191.00C389.1 191.00 389.1 172.50 394.5 172.50C400.0 172.50 400.0 191.00 405.5 191.00C410.9 191.00 410.9 191.00 416.4 191.00C421.8 191.00 421.8 172.50 427.3 172.50C432.7 172.50 432.7 191.00 438.2 191.00C443.6 191.00 443.6 191.00 449.1 191.00C454.5 191.00 454.5 191.00 460.0 191.00" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"/>
-    <circle cx="340.0" cy="154.00" r="1.6" fill="currentColor"/>
+  <text x="400" y="137" class="value" text-anchor="middle" font-size="48" font-weight="700">2</text>
+    <path d="M340 191.00C345.5 191.00 345.5 191.00 350.9 191.00C356.4 191.00 356.4 191.00 361.8 191.00C367.3 191.00 367.3 191.00 372.7 191.00C378.2 191.00 378.2 154.00 383.6 154.00C389.1 154.00 389.1 191.00 394.5 191.00C400.0 191.00 400.0 191.00 405.5 191.00C410.9 191.00 410.9 191.00 416.4 191.00C421.8 191.00 421.8 154.00 427.3 154.00C432.7 154.00 432.7 191.00 438.2 191.00C443.6 191.00 443.6 191.00 449.1 191.00C454.5 191.00 454.5 191.00 460.0 191.00V197H340Z" fill="url(#blue-wash)"/>
+    <path d="M340 191.00C345.5 191.00 345.5 191.00 350.9 191.00C356.4 191.00 356.4 191.00 361.8 191.00C367.3 191.00 367.3 191.00 372.7 191.00C378.2 191.00 378.2 154.00 383.6 154.00C389.1 154.00 389.1 191.00 394.5 191.00C400.0 191.00 400.0 191.00 405.5 191.00C410.9 191.00 410.9 191.00 416.4 191.00C421.8 191.00 421.8 154.00 427.3 154.00C432.7 154.00 432.7 191.00 438.2 191.00C443.6 191.00 443.6 191.00 449.1 191.00C454.5 191.00 454.5 191.00 460.0 191.00" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"/>
+    <circle cx="340.0" cy="191.00" r="1.6" fill="currentColor"/>
     <circle cx="350.9" cy="191.00" r="1.6" fill="currentColor"/>
     <circle cx="361.8" cy="191.00" r="1.6" fill="currentColor"/>
     <circle cx="372.7" cy="191.00" r="1.6" fill="currentColor"/>
-    <circle cx="383.6" cy="191.00" r="1.6" fill="currentColor"/>
-    <circle cx="394.5" cy="172.50" r="1.6" fill="currentColor"/>
+    <circle cx="383.6" cy="154.00" r="1.6" fill="currentColor"/>
+    <circle cx="394.5" cy="191.00" r="1.6" fill="currentColor"/>
     <circle cx="405.5" cy="191.00" r="1.6" fill="currentColor"/>
     <circle cx="416.4" cy="191.00" r="1.6" fill="currentColor"/>
-    <circle cx="427.3" cy="172.50" r="1.6" fill="currentColor"/>
+    <circle cx="427.3" cy="154.00" r="1.6" fill="currentColor"/>
     <circle cx="438.2" cy="191.00" r="1.6" fill="currentColor"/>
     <circle cx="449.1" cy="191.00" r="1.6" fill="currentColor"/>
     <circle cx="460" cy="191.00" r="6" fill="currentColor" opacity="0.17"/>
@@ -92,19 +92,19 @@
     <g transform="translate(660 67)" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M0 11h4l3-8 5 14 3-9 2 3h3"/></g>
   <text x="686" y="83" class="" text-anchor="start" font-size="16" font-weight="600">Active days</text>
   <text x="720" y="137" class="value" text-anchor="middle" font-size="48" font-weight="700">15</text>
-    <path d="M660 184.83C665.5 184.83 665.5 191.00 670.9 191.00C676.4 191.00 676.4 191.00 681.8 191.00C687.3 191.00 687.3 191.00 692.7 191.00C698.2 191.00 698.2 191.00 703.6 191.00C709.1 191.00 709.1 172.50 714.5 172.50C720.0 172.50 720.0 184.83 725.5 184.83C730.9 184.83 730.9 191.00 736.4 191.00C741.8 191.00 741.8 178.67 747.3 178.67C752.7 178.67 752.7 191.00 758.2 191.00C763.6 191.00 763.6 178.67 769.1 178.67C774.5 178.67 774.5 154.00 780.0 154.00V197H660Z" fill="url(#red-wash)"/>
-    <path d="M660 184.83C665.5 184.83 665.5 191.00 670.9 191.00C676.4 191.00 676.4 191.00 681.8 191.00C687.3 191.00 687.3 191.00 692.7 191.00C698.2 191.00 698.2 191.00 703.6 191.00C709.1 191.00 709.1 172.50 714.5 172.50C720.0 172.50 720.0 184.83 725.5 184.83C730.9 184.83 730.9 191.00 736.4 191.00C741.8 191.00 741.8 178.67 747.3 178.67C752.7 178.67 752.7 191.00 758.2 191.00C763.6 191.00 763.6 178.67 769.1 178.67C774.5 178.67 774.5 154.00 780.0 154.00" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"/>
-    <circle cx="660.0" cy="184.83" r="1.6" fill="currentColor"/>
+    <path d="M660 191.00C665.5 191.00 665.5 191.00 670.9 191.00C676.4 191.00 676.4 191.00 681.8 191.00C687.3 191.00 687.3 191.00 692.7 191.00C698.2 191.00 698.2 184.83 703.6 184.83C709.1 184.83 709.1 178.67 714.5 178.67C720.0 178.67 720.0 184.83 725.5 184.83C730.9 184.83 730.9 191.00 736.4 191.00C741.8 191.00 741.8 178.67 747.3 178.67C752.7 178.67 752.7 191.00 758.2 191.00C763.6 191.00 763.6 172.50 769.1 172.50C774.5 172.50 774.5 154.00 780.0 154.00V197H660Z" fill="url(#red-wash)"/>
+    <path d="M660 191.00C665.5 191.00 665.5 191.00 670.9 191.00C676.4 191.00 676.4 191.00 681.8 191.00C687.3 191.00 687.3 191.00 692.7 191.00C698.2 191.00 698.2 184.83 703.6 184.83C709.1 184.83 709.1 178.67 714.5 178.67C720.0 178.67 720.0 184.83 725.5 184.83C730.9 184.83 730.9 191.00 736.4 191.00C741.8 191.00 741.8 178.67 747.3 178.67C752.7 178.67 752.7 191.00 758.2 191.00C763.6 191.00 763.6 172.50 769.1 172.50C774.5 172.50 774.5 154.00 780.0 154.00" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"/>
+    <circle cx="660.0" cy="191.00" r="1.6" fill="currentColor"/>
     <circle cx="670.9" cy="191.00" r="1.6" fill="currentColor"/>
     <circle cx="681.8" cy="191.00" r="1.6" fill="currentColor"/>
     <circle cx="692.7" cy="191.00" r="1.6" fill="currentColor"/>
-    <circle cx="703.6" cy="191.00" r="1.6" fill="currentColor"/>
-    <circle cx="714.5" cy="172.50" r="1.6" fill="currentColor"/>
+    <circle cx="703.6" cy="184.83" r="1.6" fill="currentColor"/>
+    <circle cx="714.5" cy="178.67" r="1.6" fill="currentColor"/>
     <circle cx="725.5" cy="184.83" r="1.6" fill="currentColor"/>
     <circle cx="736.4" cy="191.00" r="1.6" fill="currentColor"/>
     <circle cx="747.3" cy="178.67" r="1.6" fill="currentColor"/>
     <circle cx="758.2" cy="191.00" r="1.6" fill="currentColor"/>
-    <circle cx="769.1" cy="178.67" r="1.6" fill="currentColor"/>
+    <circle cx="769.1" cy="172.50" r="1.6" fill="currentColor"/>
     <circle cx="780" cy="154.00" r="6" fill="currentColor" opacity="0.17"/>
     <circle cx="780" cy="154.00" r="3.2" fill="currentColor" opacity="1"/>
   </g>
@@ -112,17 +112,17 @@
     <g transform="translate(178 67)" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 16V4a2 2 0 0 1 2-2h12v16H5a2 2 0 0 1 0-4h12M7 6v4"/></g>
   <text x="204" y="83" class="" text-anchor="start" font-size="16" font-weight="600">Active repos</text>
   <text x="240" y="137" class="value" text-anchor="middle" font-size="48" font-weight="700">8</text>
-    <rect x="181" y="166.3" width="8" height="24.7" rx="1.5" fill="currentColor" opacity="0.85"/>
+    <rect x="181" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
     <rect x="191" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
     <rect x="201" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
     <rect x="211" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
-    <rect x="221" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
+    <rect x="221" y="178.7" width="8" height="12.3" rx="1.5" fill="currentColor" opacity="0.85"/>
     <rect x="231" y="154.0" width="8" height="37.0" rx="1.5" fill="currentColor" opacity="0.85"/>
-    <rect x="241" y="166.3" width="8" height="24.7" rx="1.5" fill="currentColor" opacity="0.85"/>
+    <rect x="241" y="154.0" width="8" height="37.0" rx="1.5" fill="currentColor" opacity="0.85"/>
     <rect x="251" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
     <rect x="261" y="178.7" width="8" height="12.3" rx="1.5" fill="currentColor" opacity="0.85"/>
     <rect x="271" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
-    <rect x="281" y="178.7" width="8" height="12.3" rx="1.5" fill="currentColor" opacity="0.85"/>
+    <rect x="281" y="166.3" width="8" height="24.7" rx="1.5" fill="currentColor" opacity="0.85"/>
     <rect x="291" y="154.0" width="8" height="37.0" rx="1.5" fill="currentColor" opacity="0.85"/>
   </g>
   <g class="blue">
@@ -139,24 +139,24 @@
     <rect x="571" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
     <rect x="581" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
     <rect x="591" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
-    <rect x="601" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
-    <rect x="611" y="154.0" width="8" height="37.0" rx="1.5" fill="currentColor" opacity="0.85"/>
+    <rect x="601" y="154.0" width="8" height="37.0" rx="1.5" fill="currentColor" opacity="0.85"/>
+    <rect x="611" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
   </g>
   <g class="red">
     <g transform="translate(811 67)" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 19C3 19 1 12 5 6c0 3 2 4 2 4C7 6 11 5 10 1c4 2 8 7 7 12a7 7 0 0 1-7 6Z"/><path d="M10 19q-5-2 0-8 5 6 0 8Z"/></g>
   <text x="837" y="83" class="" text-anchor="start" font-size="16" font-weight="600">Longest streak</text>
   <text x="880" y="137" class="value" text-anchor="middle" font-size="48" font-weight="700">4d</text>
-    <rect x="821" y="181.8" width="8" height="9.2" rx="1.5" fill="currentColor" opacity="0.85"/>
+    <rect x="821" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
     <rect x="831" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
     <rect x="841" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
     <rect x="851" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
-    <rect x="861" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
+    <rect x="861" y="181.8" width="8" height="9.2" rx="1.5" fill="currentColor" opacity="0.85"/>
     <rect x="871" y="181.8" width="8" height="9.2" rx="1.5" fill="currentColor" opacity="0.85"/>
     <rect x="881" y="181.8" width="8" height="9.2" rx="1.5" fill="currentColor" opacity="0.85"/>
     <rect x="891" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
     <rect x="901" y="172.5" width="8" height="18.5" rx="1.5" fill="currentColor" opacity="0.85"/>
     <rect x="911" y="188" width="8" height="3" rx="1.5" fill="currentColor" opacity="0.22"/>
-    <rect x="921" y="181.8" width="8" height="9.2" rx="1.5" fill="currentColor" opacity="0.85"/>
+    <rect x="921" y="172.5" width="8" height="18.5" rx="1.5" fill="currentColor" opacity="0.85"/>
     <rect x="931" y="154.0" width="8" height="37.0" rx="1.5" fill="currentColor" opacity="0.85"/>
   </g>
   <path class="hair" stroke-dasharray="none" d="M24 212L936 212"/>
@@ -172,7 +172,6 @@
   <text x="24" y="352" class="muted" text-anchor="start" font-size="15" font-weight="400">Wed</text>
   <text x="24" y="400" class="muted" text-anchor="start" font-size="15" font-weight="400">Fri</text>
   <text x="24" y="448" class="muted" text-anchor="start" font-size="15" font-weight="400">Sun</text>
-  <rect x="70" y="313" width="25" height="19" rx="4" fill="var(--jade)" opacity="0.34"/>
   <rect x="70" y="337" width="25" height="19" rx="4" fill="var(--rule)" opacity="0.58"/>
   <rect x="70" y="361" width="25" height="19" rx="4" fill="var(--rule)" opacity="0.58"/>
   <rect x="70" y="385" width="25" height="19" rx="4" fill="var(--rule)" opacity="0.58"/>
@@ -256,6 +255,7 @@
   <rect x="401" y="409" width="25" height="19" rx="4" fill="var(--jade)" opacity="0.76"/>
   <rect x="401" y="433" width="25" height="19" rx="4" fill="var(--jade)" opacity="0.55"/>
   <rect x="431" y="289" width="25" height="19" rx="4" fill="var(--jade)" opacity="0.76"/>
+  <rect x="431" y="313" width="25" height="19" rx="4" fill="var(--jade)" opacity="0.76"/>
   <text x="83" y="277" class="muted" text-anchor="middle" font-size="15" font-weight="400">Sep</text>
   <text x="143" y="277" class="muted" text-anchor="middle" font-size="15" font-weight="400">Oct</text>
   <text x="278" y="277" class="muted" text-anchor="middle" font-size="15" font-weight="400">Nov</text>
@@ -269,9 +269,9 @@
   <path d="M518.5 435V298.0q0 -6 6 -6h21q6 0 6 6V435Z" fill="url(#hatch)"/>
   <text x="535" y="283.0" class="" text-anchor="middle" font-size="16" font-weight="600">113</text>
   <text x="535" y="460" class="muted" text-anchor="middle" font-size="16" font-weight="400">Mon</text>
-  <path d="M580.5 435V422.02q0 -6 6 -6h21q6 0 6 6V435Z" fill="url(#jade-bar)"/>
-  <path d="M580.5 435V422.02q0 -6 6 -6h21q6 0 6 6V435Z" fill="url(#hatch)"/>
-  <text x="597" y="407.02" class="" text-anchor="middle" font-size="16" font-weight="600">15</text>
+  <path d="M580.5 435V396.71q0 -6 6 -6h21q6 0 6 6V435Z" fill="url(#jade-bar)"/>
+  <path d="M580.5 435V396.71q0 -6 6 -6h21q6 0 6 6V435Z" fill="url(#hatch)"/>
+  <text x="597" y="381.71" class="" text-anchor="middle" font-size="16" font-weight="600">35</text>
   <text x="597" y="460" class="muted" text-anchor="middle" font-size="16" font-weight="400">Tue</text>
   <path d="M641.5 435V418.22q0 -6 6 -6h21q6 0 6 6V435Z" fill="url(#jade-bar)"/>
   <path d="M641.5 435V418.22q0 -6 6 -6h21q6 0 6 6V435Z" fill="url(#hatch)"/>
