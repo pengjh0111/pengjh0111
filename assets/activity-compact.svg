@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="395" viewBox="0 0 480 395" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="456" viewBox="0 0 480 456" role="img" aria-labelledby="title desc">
   <title id="title">Public activity · Sep 29 – Dec 21, 2026</title>
-  <desc id="desc">243 commits, 4 pull requests opened, 15 active days. Weekly counts run from oldest to newest. Commits by weekday from Monday through Sunday: 113, 15, 18, 8, 0, 80, 9.</desc>
+  <desc id="desc">243 commits, 4 pull requests opened, 15 active days. 8 active repositories, 1 pull requests merged, longest streak of 4 days. Weekly counts run from oldest to newest. Commits by weekday from Monday through Sunday: 113, 15, 18, 8, 0, 80, 9.</desc>
   <style>
     svg { --ink:#183945; --soft:#526a76; --rule:#d2dfe1; --jade:#087d72; --blue:#3d659e; --red:#b34e35; --surface:#f8fbfb }
     @media (prefers-color-scheme:dark) {
@@ -41,7 +41,7 @@
       <stop offset="1" stop-color="currentColor" stop-opacity="0.48"/>
     </linearGradient>
   </defs>
-  <rect x=".5" y=".5" width="479" height="394" rx="14" fill="var(--surface)" class="hair"/>
+  <rect x=".5" y=".5" width="479" height="455" rx="14" fill="var(--surface)" class="hair"/>
   <g transform="translate(16 15)" fill="none" stroke="var(--soft)" stroke-width="1.65" stroke-linecap="round"><rect y="2" width="17" height="15" rx="3"/><path d="M4 0v4M13 0v4M0 7h17M5 11h2"/></g>
   <text x="43" y="30" class="" text-anchor="start" font-size="17" font-weight="600">Last 12 weeks</text>
   <text x="464" y="30" class="muted" text-anchor="end" font-size="16" font-weight="400">Sep 29 – Dec 21, 2026</text>
@@ -65,8 +65,11 @@
     <circle cx="129.0" cy="140.00" r="1.6" fill="currentColor"/>
     <circle cx="140" cy="152.20" r="6" fill="currentColor" opacity="0.17"/>
     <circle cx="140" cy="152.20" r="3.2" fill="currentColor" opacity="1"/>
+  <path class="hair" stroke-dasharray="none" d="M16 186L144 186"/>
+  <text x="16" y="206" class="muted" text-anchor="start" font-size="15" font-weight="400">Active repos</text>
+  <text x="16" y="233" class="accent" text-anchor="start" font-size="24" font-weight="600">8</text>
   </g>
-  <path class="hair" stroke-dasharray="none" d="M160 64L160 174"/>
+  <path class="hair" stroke-dasharray="none" d="M160 64L160 234"/>
   <g class="blue">
     <g transform="translate(176 65)" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="4" cy="4" r="2.4"/><circle cx="4" cy="16" r="2.4"/><circle cx="16" cy="16" r="2.4"/><path d="M4 6.4v7.2M16 13.6V8q0-4-4-4h-2m2.8-2.8L10 4l2.8 2.8"/></g>
   <text x="202" y="81" class="" text-anchor="start" font-size="16" font-weight="600">PRs opened</text>
@@ -86,8 +89,11 @@
     <circle cx="289.0" cy="170.00" r="1.6" fill="currentColor"/>
     <circle cx="300" cy="170.00" r="6" fill="currentColor" opacity="0.17"/>
     <circle cx="300" cy="170.00" r="3.2" fill="currentColor" opacity="1"/>
+  <path class="hair" stroke-dasharray="none" d="M176 186L304 186"/>
+  <text x="176" y="206" class="muted" text-anchor="start" font-size="15" font-weight="400">PRs merged</text>
+  <text x="176" y="233" class="accent" text-anchor="start" font-size="24" font-weight="600">1</text>
   </g>
-  <path class="hair" stroke-dasharray="none" d="M320 64L320 174"/>
+  <path class="hair" stroke-dasharray="none" d="M320 64L320 234"/>
   <g class="red">
     <g transform="translate(336 65)" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M0 11h4l3-8 5 14 3-9 2 3h3"/></g>
   <text x="362" y="81" class="" text-anchor="start" font-size="16" font-weight="600">Active days</text>
@@ -107,37 +113,40 @@
     <circle cx="449.0" cy="160.00" r="1.6" fill="currentColor"/>
     <circle cx="460" cy="140.00" r="6" fill="currentColor" opacity="0.17"/>
     <circle cx="460" cy="140.00" r="3.2" fill="currentColor" opacity="1"/>
+  <path class="hair" stroke-dasharray="none" d="M336 186L464 186"/>
+  <text x="336" y="206" class="muted" text-anchor="start" font-size="15" font-weight="400">Longest streak</text>
+  <text x="336" y="233" class="accent" text-anchor="start" font-size="24" font-weight="600">4d</text>
   </g>
-  <path class="hair" stroke-dasharray="none" d="M16 195L464 195"/>
-  <text x="16" y="228" class="" text-anchor="start" font-size="18" font-weight="600">Commits by weekday</text>
-  <path class="hair" stroke-dasharray="3 5" d="M16 324.7L464 324.7"/>
-  <path class="hair" stroke-dasharray="3 5" d="M16 294.3L464 294.3"/>
-  <path class="hair" stroke-dasharray="3 5" d="M16 264.0L464 264.0"/>
-  <path d="M30.5 355V270.0q0 -6 6 -6h23q6 0 6 6V355Z" fill="url(#jade-bar)"/>
-  <path d="M30.5 355V270.0q0 -6 6 -6h23q6 0 6 6V355Z" fill="url(#hatch)"/>
-  <text x="48" y="255.0" class="" text-anchor="middle" font-size="16" font-weight="600">113</text>
-  <text x="48" y="380" class="muted" text-anchor="middle" font-size="16" font-weight="400">Mon</text>
-  <path d="M94.5 355V348.92q0 -6 6 -6h23q6 0 6 6V355Z" fill="url(#jade-bar)"/>
-  <path d="M94.5 355V348.92q0 -6 6 -6h23q6 0 6 6V355Z" fill="url(#hatch)"/>
-  <text x="112" y="333.92" class="" text-anchor="middle" font-size="16" font-weight="600">15</text>
-  <text x="112" y="380" class="muted" text-anchor="middle" font-size="16" font-weight="400">Tue</text>
-  <path d="M158.5 355V346.5q0 -6 6 -6h23q6 0 6 6V355Z" fill="url(#jade-bar)"/>
-  <path d="M158.5 355V346.5q0 -6 6 -6h23q6 0 6 6V355Z" fill="url(#hatch)"/>
-  <text x="176" y="331.5" class="" text-anchor="middle" font-size="16" font-weight="600">18</text>
-  <text x="176" y="380" class="muted" text-anchor="middle" font-size="16" font-weight="400">Wed</text>
-  <path d="M222.5 355V351.78000000000003q0 -3.22 3.22 -3.22h28.56q3.22 0 3.22 3.22V355Z" fill="url(#jade-bar)"/>
-  <path d="M222.5 355V351.78000000000003q0 -3.22 3.22 -3.22h28.56q3.22 0 3.22 3.22V355Z" fill="url(#hatch)"/>
-  <text x="240" y="339.56" class="" text-anchor="middle" font-size="16" font-weight="600">8</text>
-  <text x="240" y="380" class="muted" text-anchor="middle" font-size="16" font-weight="400">Thu</text>
-  <text x="304" y="346.0" class="" text-anchor="middle" font-size="16" font-weight="600">0</text>
-  <text x="304" y="380" class="muted" text-anchor="middle" font-size="16" font-weight="400">Fri</text>
-  <path d="M350.5 355V296.58q0 -6 6 -6h23q6 0 6 6V355Z" fill="url(#blue-bar)"/>
-  <path d="M350.5 355V296.58q0 -6 6 -6h23q6 0 6 6V355Z" fill="url(#hatch)"/>
-  <text x="368" y="281.58" class="" text-anchor="middle" font-size="16" font-weight="600">80</text>
-  <text x="368" y="380" class="muted" text-anchor="middle" font-size="16" font-weight="400">Sat</text>
-  <path d="M414.5 355V351.375q0 -3.625 3.625 -3.625h27.75q3.625 0 3.625 3.625V355Z" fill="url(#blue-bar)"/>
-  <path d="M414.5 355V351.375q0 -3.625 3.625 -3.625h27.75q3.625 0 3.625 3.625V355Z" fill="url(#hatch)"/>
-  <text x="432" y="338.75" class="" text-anchor="middle" font-size="16" font-weight="600">9</text>
-  <text x="432" y="380" class="muted" text-anchor="middle" font-size="16" font-weight="400">Sun</text>
-  <path class="hair" stroke-dasharray="none" d="M16 355L464 355"/>
+  <path class="hair" stroke-dasharray="none" d="M16 256L464 256"/>
+  <text x="16" y="289" class="" text-anchor="start" font-size="18" font-weight="600">Commits by weekday</text>
+  <path class="hair" stroke-dasharray="3 5" d="M16 385.7L464 385.7"/>
+  <path class="hair" stroke-dasharray="3 5" d="M16 355.3L464 355.3"/>
+  <path class="hair" stroke-dasharray="3 5" d="M16 325.0L464 325.0"/>
+  <path d="M30.5 416V331.0q0 -6 6 -6h23q6 0 6 6V416Z" fill="url(#jade-bar)"/>
+  <path d="M30.5 416V331.0q0 -6 6 -6h23q6 0 6 6V416Z" fill="url(#hatch)"/>
+  <text x="48" y="316.0" class="" text-anchor="middle" font-size="16" font-weight="600">113</text>
+  <text x="48" y="441" class="muted" text-anchor="middle" font-size="16" font-weight="400">Mon</text>
+  <path d="M94.5 416V409.92q0 -6 6 -6h23q6 0 6 6V416Z" fill="url(#jade-bar)"/>
+  <path d="M94.5 416V409.92q0 -6 6 -6h23q6 0 6 6V416Z" fill="url(#hatch)"/>
+  <text x="112" y="394.92" class="" text-anchor="middle" font-size="16" font-weight="600">15</text>
+  <text x="112" y="441" class="muted" text-anchor="middle" font-size="16" font-weight="400">Tue</text>
+  <path d="M158.5 416V407.5q0 -6 6 -6h23q6 0 6 6V416Z" fill="url(#jade-bar)"/>
+  <path d="M158.5 416V407.5q0 -6 6 -6h23q6 0 6 6V416Z" fill="url(#hatch)"/>
+  <text x="176" y="392.5" class="" text-anchor="middle" font-size="16" font-weight="600">18</text>
+  <text x="176" y="441" class="muted" text-anchor="middle" font-size="16" font-weight="400">Wed</text>
+  <path d="M222.5 416V412.78000000000003q0 -3.22 3.22 -3.22h28.56q3.22 0 3.22 3.22V416Z" fill="url(#jade-bar)"/>
+  <path d="M222.5 416V412.78000000000003q0 -3.22 3.22 -3.22h28.56q3.22 0 3.22 3.22V416Z" fill="url(#hatch)"/>
+  <text x="240" y="400.56" class="" text-anchor="middle" font-size="16" font-weight="600">8</text>
+  <text x="240" y="441" class="muted" text-anchor="middle" font-size="16" font-weight="400">Thu</text>
+  <text x="304" y="407.0" class="" text-anchor="middle" font-size="16" font-weight="600">0</text>
+  <text x="304" y="441" class="muted" text-anchor="middle" font-size="16" font-weight="400">Fri</text>
+  <path d="M350.5 416V357.58q0 -6 6 -6h23q6 0 6 6V416Z" fill="url(#blue-bar)"/>
+  <path d="M350.5 416V357.58q0 -6 6 -6h23q6 0 6 6V416Z" fill="url(#hatch)"/>
+  <text x="368" y="342.58" class="" text-anchor="middle" font-size="16" font-weight="600">80</text>
+  <text x="368" y="441" class="muted" text-anchor="middle" font-size="16" font-weight="400">Sat</text>
+  <path d="M414.5 416V412.375q0 -3.625 3.625 -3.625h27.75q3.625 0 3.625 3.625V416Z" fill="url(#blue-bar)"/>
+  <path d="M414.5 416V412.375q0 -3.625 3.625 -3.625h27.75q3.625 0 3.625 3.625V416Z" fill="url(#hatch)"/>
+  <text x="432" y="399.75" class="" text-anchor="middle" font-size="16" font-weight="600">9</text>
+  <text x="432" y="441" class="muted" text-anchor="middle" font-size="16" font-weight="400">Sun</text>
+  <path class="hair" stroke-dasharray="none" d="M16 416L464 416"/>
 </svg>

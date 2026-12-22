@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="121" height="36" viewBox="0 0 121 36" role="img">
+  <title>Polyhedral</title>
+  <style>
+    rect{fill:#f8fafc;stroke:#dae2eb} text{fill:#253645} g.icon{color:#007f72}
+    @media(prefers-color-scheme:dark){rect{fill:#141d27;stroke:#354453} text{fill:#e0e9f0} g.icon{color:#4cddc5}}
+  </style>
+  <rect x=".5" y=".5" width="120" height="35" rx="8"/>
+  <g class="icon" transform="translate(7 7)" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" fill="none">
+    <path d="M11 1 2 7v9l9 5 9-5V7Z"/>
+    <path d="M2 7l9 5 9-5-9-6Z" fill="currentColor" fill-opacity=".14"/>
+    <path d="M11 12v9l9-5V7Z" fill="currentColor" fill-opacity=".38"/>
+    <path d="M11 1v11M2 16l9-4 9 4"/>
+  </g>
+  <text x="33" y="23.3" font-family="Arial,Helvetica,sans-serif" font-weight="600" font-size="15.5">Polyhedral</text>
+</svg>
