@@ -30,7 +30,7 @@ My research lies at the intersection of **compilers** and **machine learning sys
 
 <p>
   <picture>
-    <source media="(max-width: 640px)" srcset="./assets/activity-compact-0da8aa4156f7.svg">
-    <img src="./assets/activity-0da8aa4156f7.svg" width="100%" alt="Twelve weeks of public activity. Weekly trends for commits, active repositories, PRs opened and merged, active days and longest streak, with a daily heatmap and commits by weekday.">
+    <source media="(max-width: 640px)" srcset="./assets/activity-compact-c921a56779d0.svg">
+    <img src="./assets/activity-c921a56779d0.svg" width="100%" alt="Twelve weeks of public activity. Weekly trends for commits, active repositories, PRs opened and merged, active days and longest streak, with a daily heatmap and commits by weekday.">
   </picture>
 </p>

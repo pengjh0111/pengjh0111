@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="476" viewBox="0 0 960 476" role="img" aria-labelledby="title desc">
-  <title id="title">Public activity · Oct 02 – Dec 24, 2026</title>
+  <title id="title">Public activity · Oct 03 – Dec 25, 2026</title>
   <desc id="desc">264 commits, 2 pull requests opened, 16 active days. 8 active repositories, 1 pull requests merged, longest streak of 5 days. Weekly trends run from oldest to newest. The calendar counts commits and PRs opened per day. Commits by weekday from Monday through Sunday: 113, 35, 19, 8, 0, 80, 9.</desc>
   <style>
     svg { --ink:#183945; --soft:#526a76; --rule:#d2dfe1; --jade:#087d72; --blue:#3d659e; --red:#b34e35; --surface:#f8fbfb }
@@ -44,7 +44,7 @@
   <rect x=".5" y=".5" width="959" height="475" rx="14" fill="var(--surface)" class="hair"/>
   <g transform="translate(24 15)" fill="none" stroke="var(--soft)" stroke-width="1.65" stroke-linecap="round"><rect y="2" width="17" height="15" rx="3"/><path d="M4 0v4M13 0v4M0 7h17M5 11h2"/></g>
   <text x="51" y="30" class="" text-anchor="start" font-size="17" font-weight="600">Last 12 weeks</text>
-  <text x="936" y="30" class="muted" text-anchor="end" font-size="17" font-weight="400">Oct 02 – Dec 24, 2026</text>
+  <text x="936" y="30" class="muted" text-anchor="end" font-size="17" font-weight="400">Oct 03 – Dec 25, 2026</text>
   <path class="hair" stroke-dasharray="none" d="M24 46L936 46"/>
   <g class="jade">
     <g transform="translate(33 67)" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10" cy="10" r="5"/><path d="M0 10h5m10 0h5"/></g>
@@ -172,7 +172,6 @@
   <text x="24" y="352" class="muted" text-anchor="start" font-size="15" font-weight="400">Wed</text>
   <text x="24" y="400" class="muted" text-anchor="start" font-size="15" font-weight="400">Fri</text>
   <text x="24" y="448" class="muted" text-anchor="start" font-size="15" font-weight="400">Sun</text>
-  <rect x="70" y="385" width="25" height="19" rx="4" fill="var(--rule)" opacity="0.58"/>
   <rect x="70" y="409" width="25" height="19" rx="4" fill="var(--rule)" opacity="0.58"/>
   <rect x="70" y="433" width="25" height="19" rx="4" fill="var(--rule)" opacity="0.58"/>
   <rect x="100" y="289" width="25" height="19" rx="4" fill="var(--rule)" opacity="0.58"/>
@@ -256,6 +255,7 @@
   <rect x="431" y="313" width="25" height="19" rx="4" fill="var(--jade)" opacity="0.76"/>
   <rect x="431" y="337" width="25" height="19" rx="4" fill="var(--jade)" opacity="0.34"/>
   <rect x="431" y="361" width="25" height="19" rx="4" fill="var(--rule)" opacity="0.58"/>
+  <rect x="431" y="385" width="25" height="19" rx="4" fill="var(--rule)" opacity="0.58"/>
   <text x="143" y="277" class="muted" text-anchor="middle" font-size="15" font-weight="400">Oct</text>
   <text x="278" y="277" class="muted" text-anchor="middle" font-size="15" font-weight="400">Nov</text>
   <text x="399" y="277" class="muted" text-anchor="middle" font-size="15" font-weight="400">Dec</text>
